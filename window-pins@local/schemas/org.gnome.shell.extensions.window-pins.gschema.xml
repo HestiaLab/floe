@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.window-pins" path="/org/gnome/shell/extensions/window-pins/">
+    <key name="pick-shortcut" type="as">
+      <default><![CDATA[['<Super><Alt>p']]]></default>
+      <summary>进入点选置顶模式的快捷键</summary>
+    </key>
+    <key name="toggle-shortcut" type="as">
+      <default><![CDATA[['<Super><Alt>o']]]></default>
+      <summary>置顶/取消置顶当前焦点窗口的快捷键</summary>
+    </key>
+    <key name="show-badges" type="b">
+      <default>true</default>
+      <summary>在已置顶窗口上显示置顶徽标</summary>
+    </key>
+    <key name="icon-color" type="s">
+      <default>''</default>
+      <summary>顶栏、窗口徽标与点选光标的自定义颜色</summary>
+      <description>使用 #RRGGBB 格式，留空时使用默认配色。</description>
+    </key>
+    <key name="persist-pins" type="b">
+      <default>true</default>
+      <summary>记住置顶状态，并在重新登录后恢复</summary>
+    </key>
+    <key name="saved-pins" type="as">
+      <default><![CDATA[[]]]></default>
+      <summary>已置顶窗口的记录，格式为 wmclass|title</summary>
+    </key>
+    <key name="auto-pin-rules" type="as">
+      <default><![CDATA[[]]]></default>
+      <summary>自动置顶规则，格式为 wmclass|title，title 留空表示匹配任意标题</summary>
+    </key>
+  </schema>
+</schemalist>

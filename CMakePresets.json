@@ -1,0 +1,43 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "ninja-debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "ninja-release",
+      "inherits": "ninja-debug",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    },
+    {
+      "name": "ninja-asan",
+      "inherits": "ninja-debug",
+      "cacheVariables": {
+        "CPROJECT_ENABLE_ASAN": "ON",
+        "CPROJECT_ENABLE_UBSAN": "ON"
+      }
+    },
+    {
+      "name": "deb",
+      "inherits": "ninja-release",
+      "cacheVariables": {
+        "BUILD_TESTING": "OFF",
+        "FLOE_PACKAGE_DEB": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "ninja-debug", "configurePreset": "ninja-debug" },
+    { "name": "ninja-release", "configurePreset": "ninja-release" },
+    { "name": "ninja-asan", "configurePreset": "ninja-asan" },
+    { "name": "deb", "configurePreset": "deb" }
+  ],
+  "testPresets": [
+    { "name": "ninja-debug", "configurePreset": "ninja-debug" },
+    { "name": "ninja-release", "configurePreset": "ninja-release" },
+    { "name": "ninja-asan", "configurePreset": "ninja-asan" }
+  ]
+}

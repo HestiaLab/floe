@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Floe
+Comment=Keep windows above others
+Comment[zh_CN]=在 GNOME 桌面置顶窗口
+Exec=/usr/bin/floe
+TryExec=/usr/bin/floe
+Icon=org.floe.WindowPins
+Terminal=false
+Categories=Utility;
+Keywords=window;pin;always on top;
+Keywords[zh_CN]=窗口;置顶;快捷键;

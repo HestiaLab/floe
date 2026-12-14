@@ -1,0 +1,10 @@
+{
+  "uuid": "window-pins@local",
+  "name": "Floe",
+  "description": "GNOME 窗口置顶工具，支持点选、可自定义快捷键、置顶徽标和登录恢复。",
+  "shell-version": [
+    "50"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.window-pins",
+  "version-name": "0.0.1"
+}

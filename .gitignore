@@ -1,0 +1,10 @@
+# 打包产物
+*.shell-extension.zip
+*.zip
+
+# 编译后的 GSettings 架构
+window-pins@local/schemas/gschemas.compiled
+
+# 本地构建和预设
+/build/
+/CMakeUserPresets.json

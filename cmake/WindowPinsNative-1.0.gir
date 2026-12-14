@@ -1,0 +1,158 @@
+<?xml version="1.0"?>
+<repository version="1.2"
+            xmlns="http://www.gtk.org/introspection/core/1.0"
+            xmlns:c="http://www.gtk.org/introspection/c/1.0"
+            xmlns:glib="http://www.gtk.org/introspection/glib/1.0">
+  <include name="GObject" version="2.0"/>
+  <include name="Gio" version="2.0"/>
+  <namespace name="WindowPinsNative" version="1.0"
+             shared-library="libwindow-pins-native.so"
+             c:identifier-prefixes="WindowPinsNative" c:symbol-prefixes="window_pins_native">
+    <class name="Policy" c:type="WindowPinsNativePolicy" parent="GObject.Object"
+           glib:type-name="WindowPinsNativePolicy"
+           glib:get-type="window_pins_native_policy_get_type" c:symbol-prefix="policy">
+      <constructor name="new" c:identifier="window_pins_native_policy_new">
+        <return-value transfer-ownership="full">
+          <type name="Policy" c:type="WindowPinsNativePolicy*"/>
+        </return-value>
+        <parameters>
+          <parameter name="settings" transfer-ownership="none">
+            <type name="Gio.Settings" c:type="GSettings*"/>
+          </parameter>
+        </parameters>
+      </constructor>
+      <method name="is_writing_saved" c:identifier="window_pins_native_policy_is_writing_saved">
+        <return-value transfer-ownership="none">
+          <type name="gboolean" c:type="gboolean"/>
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none">
+            <type name="Policy" c:type="WindowPinsNativePolicy*"/>
+          </instance-parameter>
+        </parameters>
+      </method>
+      <method name="should_pin" c:identifier="window_pins_native_policy_should_pin">
+        <return-value transfer-ownership="none">
+          <type name="gboolean" c:type="gboolean"/>
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none">
+            <type name="Policy" c:type="WindowPinsNativePolicy*"/>
+          </instance-parameter>
+          <parameter name="wm_class" transfer-ownership="none">
+            <type name="utf8" c:type="const char*"/>
+          </parameter>
+          <parameter name="title" transfer-ownership="none">
+            <type name="utf8" c:type="const char*"/>
+          </parameter>
+        </parameters>
+      </method>
+      <method name="observe_pin" c:identifier="window_pins_native_policy_observe_pin">
+        <return-value transfer-ownership="none">
+          <type name="none" c:type="void"/>
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none">
+            <type name="Policy" c:type="WindowPinsNativePolicy*"/>
+          </instance-parameter>
+          <parameter name="id" transfer-ownership="none">
+            <type name="guint64" c:type="guint64"/>
+          </parameter>
+          <parameter name="wm_class" transfer-ownership="none">
+            <type name="utf8" c:type="const char*"/>
+          </parameter>
+          <parameter name="title" transfer-ownership="none">
+            <type name="utf8" c:type="const char*"/>
+          </parameter>
+        </parameters>
+      </method>
+      <method name="record_pin" c:identifier="window_pins_native_policy_record_pin">
+        <return-value transfer-ownership="none">
+          <type name="none" c:type="void"/>
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none">
+            <type name="Policy" c:type="WindowPinsNativePolicy*"/>
+          </instance-parameter>
+          <parameter name="id" transfer-ownership="none">
+            <type name="guint64" c:type="guint64"/>
+          </parameter>
+          <parameter name="wm_class" transfer-ownership="none">
+            <type name="utf8" c:type="const char*"/>
+          </parameter>
+          <parameter name="title" transfer-ownership="none">
+            <type name="utf8" c:type="const char*"/>
+          </parameter>
+        </parameters>
+      </method>
+      <method name="record_unpin" c:identifier="window_pins_native_policy_record_unpin">
+        <return-value transfer-ownership="none">
+          <type name="none" c:type="void"/>
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none">
+            <type name="Policy" c:type="WindowPinsNativePolicy*"/>
+          </instance-parameter>
+          <parameter name="id" transfer-ownership="none">
+            <type name="guint64" c:type="guint64"/>
+          </parameter>
+          <parameter name="wm_class" transfer-ownership="none">
+            <type name="utf8" c:type="const char*"/>
+          </parameter>
+          <parameter name="title" transfer-ownership="none">
+            <type name="utf8" c:type="const char*"/>
+          </parameter>
+        </parameters>
+      </method>
+      <method name="forget_window" c:identifier="window_pins_native_policy_forget_window">
+        <return-value transfer-ownership="none">
+          <type name="none" c:type="void"/>
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none">
+            <type name="Policy" c:type="WindowPinsNativePolicy*"/>
+          </instance-parameter>
+          <parameter name="id" transfer-ownership="none">
+            <type name="guint64" c:type="guint64"/>
+          </parameter>
+        </parameters>
+      </method>
+      <method name="clear_saved" c:identifier="window_pins_native_policy_clear_saved">
+        <return-value transfer-ownership="none">
+          <type name="none" c:type="void"/>
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none">
+            <type name="Policy" c:type="WindowPinsNativePolicy*"/>
+          </instance-parameter>
+        </parameters>
+      </method>
+      <method name="add_rule" c:identifier="window_pins_native_policy_add_rule">
+        <return-value transfer-ownership="none">
+          <type name="gboolean" c:type="gboolean"/>
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none">
+            <type name="Policy" c:type="WindowPinsNativePolicy*"/>
+          </instance-parameter>
+          <parameter name="text" transfer-ownership="none">
+            <type name="utf8" c:type="const char*"/>
+          </parameter>
+        </parameters>
+      </method>
+      <method name="remove_rule" c:identifier="window_pins_native_policy_remove_rule">
+        <return-value transfer-ownership="none">
+          <type name="gboolean" c:type="gboolean"/>
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none">
+            <type name="Policy" c:type="WindowPinsNativePolicy*"/>
+          </instance-parameter>
+          <parameter name="text" transfer-ownership="none">
+            <type name="utf8" c:type="const char*"/>
+          </parameter>
+        </parameters>
+      </method>
+    </class>
+  </namespace>
+</repository>

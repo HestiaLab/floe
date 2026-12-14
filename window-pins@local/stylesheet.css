@@ -1,0 +1,30 @@
+.window-pins-badge {
+    color: #c62945;
+    background-color: rgba(255, 255, 255, 0.94);
+    border-radius: 999px;
+    padding: 3px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
+}
+
+.window-pins-cursor {
+    color: #d52a45;
+}
+
+.window-pins-panel-content {
+    spacing: 4px;
+}
+
+.window-pins-panel-icon {
+    -st-icon-style: symbolic;
+}
+
+.window-pins-count {
+    font-size: 0.75em;
+    font-weight: 600;
+}
+
+.popup-menu.window-pins-popup {
+    min-width: 320px;
+    width: 320px;
+    max-width: 320px;
+}
