@@ -79,6 +79,12 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          fetch-tags: true
+
       - uses: actions/download-artifact@v8
         with:
           name: floe-deb
@@ -89,4 +95,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" release/*.deb \
-            --repo "$GITHUB_REPOSITORY" --verify-tag --notes-from-tag
+            --verify-tag --notes-from-tag
