@@ -9,7 +9,7 @@
 从 GitHub Releases 下载与系统架构匹配的 `.deb`。在安装包所在目录执行：
 
 ```bash
-sudo apt install ./floe_0.0.1_amd64.deb
+sudo apt install ./floe_0.0.2_amd64.deb
 ```
 
 更新时换成新版文件名。安装或更新后注销并重新登录，再从应用菜单打开 **Floe**。
@@ -22,13 +22,13 @@ sudo apt install ./floe_0.0.1_amd64.deb
 | --- | --- |
 | 点选窗口 | 按 `Super+Alt+P`，左键点窗口切换置顶。按 `Esc` 或右键退出点选 |
 | 切换当前窗口置顶 | 按 `Super+Alt+O` |
-| 查看已置顶窗口 | 打开顶栏 Floe 菜单，点击列表中的窗口可取消置顶 |
-| 更改快捷键、图标颜色 | 顶栏菜单 → **设置**，或运行 `pins settings` |
+| 查看已置顶窗口 | 顶栏菜单 → **置顶窗口**，可点选置顶、逐个取消或全部取消 |
+| 更改快捷键、颜色、徽标和恢复选项 | 顶栏菜单 → **设置**，或运行 `pins settings` |
 | 退出 Floe | 顶栏菜单 → **退出 Floe**，或运行 `pins quit` |
 
 用 `pins --help` 查看全部命令。
 
-在顶栏菜单开启 **记住置顶**，可在重新登录时恢复手动置顶。也可以为应用设置自动置顶规则：
+在 **设置** 中开启 **记住置顶**，可在重新登录时恢复手动置顶。也可以为应用设置自动置顶规则：
 
 ```bash
 pins windows
@@ -63,7 +63,7 @@ cpack --config build/deb/CPackConfig.cmake -B build/packages
 
 打开 [GitHub Actions 工作流](.github/workflows/release-deb.yml) 手动运行，可在运行记录的 **Artifacts** 下载安装包。
 
-将与 `metadata.json` 版本一致的标签（如 `v0.0.1`）推送到 GitHub，工作流会在测试通过后将 amd64 安装包发布到 **Releases**。
+将与 `metadata.json` 版本一致的标签（如 `v0.0.2`）推送到 GitHub，工作流会在测试通过后将 amd64 安装包发布到 **Releases**。
 
 ## 清空设置
 

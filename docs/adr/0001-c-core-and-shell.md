@@ -10,7 +10,7 @@ GNOME Shell 提供 Wayland 窗口对象及顶栏接口。Floe 用 JavaScript 扩
 | `src/main.c`、`src/window-pins/client.c` | C 版 `pins` 命令，通过会话 D-Bus 控制扩展 |
 | `window-pins@local/extension.js`、`pinManager.js` | 加载核心，监听窗口事件并调用 Mutter 置顶 |
 | `window-pins@local/picker.js`、`indicator.js` | 点选模式和顶栏菜单 |
-| `window-pins@local/settings-app.js`、`settingsPage.js` | GTK / libadwaita 设置窗口 |
+| `window-pins@local/settings-app.js`、`settingsPage.js`、`pinnedWindows.js` | GTK / libadwaita 的设置和置顶窗口 |
 | `window-pins@local/schemas/` | GSettings 的键和默认值 |
 | `scripts/floe.sh`、`cmake/Packaging.cmake` | 应用启动器和 Debian 打包 |
 

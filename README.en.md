@@ -9,7 +9,7 @@ Floe keeps selected windows above others on **GNOME Shell 50 with Wayland**. It 
 Download the `.deb` for your architecture from [GitHub Releases](https://github.com/HestiaLab/floe/releases). Run this command from the download directory:
 
 ```bash
-sudo apt install ./floe_0.0.1_amd64.deb
+sudo apt install ./floe_0.0.2_amd64.deb
 ```
 
 To update, run the same command with the new filename. After installing or updating, sign out and back in, then open **Floe** from the app menu.
@@ -22,13 +22,13 @@ Run `sudo apt remove floe` to uninstall. Your shortcuts and rules are kept. To r
 | --- | --- |
 | Pick a window | Press `Super+Alt+P`, then left-click a window to toggle whether it stays on top. Press `Esc` or right-click to cancel |
 | Toggle the focused window | Press `Super+Alt+O` |
-| View or unpin windows | Open the Floe menu in the top bar. Select a listed window to unpin it |
-| Change shortcuts or icon color | Open **Settings** in the top-bar menu or run `pins settings` |
+| View or unpin windows | Choose **Pinned Windows** in the top-bar menu to pick a window or unpin windows individually or all at once |
+| Change shortcuts, appearance, or pin restoration | Open **Settings** in the top-bar menu or run `pins settings` |
 | Quit Floe | Choose **Quit Floe** from the top-bar menu or run `pins quit` |
 
 Run `pins --help` for all commands.
 
-Turn on **Remember pinned windows** in the top-bar menu to restore manually pinned windows at sign-in. To pin matching windows automatically, add a rule:
+Turn on **Remember pinned windows** in **Settings** to restore manually pinned windows at sign-in. To pin matching windows automatically, add a rule:
 
 ```bash
 pins windows
@@ -63,7 +63,7 @@ The package is written to `build/packages/`. The About tab and the package use t
 
 Run the [GitHub Actions workflow](.github/workflows/release-deb.yml) manually to download a build from the run's **Artifacts** section.
 
-Push a tag that matches the version in `metadata.json`, such as `v0.0.1`. After the tests pass, the workflow publishes the amd64 package to **Releases**.
+Push a tag that matches the version in `metadata.json`, such as `v0.0.2`. After the tests pass, the workflow publishes the amd64 package to **Releases**.
 
 ## Reset settings
 

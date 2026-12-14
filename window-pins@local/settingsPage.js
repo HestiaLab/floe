@@ -6,6 +6,11 @@ import Gtk from 'gi://Gtk?version=4.0';
 import {APP_ID, APP_NAME, ICON_COLOR_KEY} from './appearance.js';
 import {SHORTCUTS, conflictingShortcut, shortcutFromKey, shortcutLabel} from './shortcuts.js';
 
+export function loadExtensionMetadata(directory) {
+    const [, bytes] = directory.get_child('metadata.json').load_contents(null);
+    return JSON.parse(new TextDecoder().decode(bytes));
+}
+
 export class SettingsPage {
     fill(window, settings, metadata, addPage) {
         const {uuid, 'version-name': version} = metadata;
@@ -19,6 +24,20 @@ export class SettingsPage {
             description: '使用 Ctrl、Alt 或 Super 组合键，也可以直接使用功能键。',
         });
         const appearance = new Adw.PreferencesGroup({title: '外观'});
+        const badges = new Adw.SwitchRow({
+            title: '显示徽标',
+            subtitle: '在已置顶窗口上显示 Floe 徽标',
+        });
+        appearance.add(badges);
+        settings.bind('show-badges', badges, 'active', Gio.SettingsBindFlags.DEFAULT);
+
+        const behavior = new Adw.PreferencesGroup({title: '置顶行为'});
+        const remember = new Adw.SwitchRow({
+            title: '记住置顶',
+            subtitle: '重新登录后恢复手动置顶的窗口',
+        });
+        behavior.add(remember);
+        settings.bind('persist-pins', remember, 'active', Gio.SettingsBindFlags.DEFAULT);
         const subscriptions = [];
 
         for (const {key, title} of SHORTCUTS) {
@@ -44,18 +63,28 @@ export class SettingsPage {
         this._addColorRow(appearance, settings, subscriptions);
         page.add(shortcuts);
         page.add(appearance);
+        page.add(behavior);
         addPage(page, 'settings');
 
         const about = new Adw.PreferencesPage({title: '关于', icon_name: 'help-about-symbolic'});
         const details = new Adw.PreferencesGroup({title: APP_NAME});
         for (const [title, value] of [
-            ['版本号', version],
+            ['版本号', typeof version === 'string' && version ? version : '未知'],
             ['作者', 'HestiaLab/wubing7755'],
         ]) {
             const row = new Adw.ActionRow({title});
             row.add_suffix(new Gtk.Label({label: value, selectable: true, valign: Gtk.Align.CENTER}));
             details.add(row);
         }
+        const feedback = new Adw.ActionRow({title: '反馈'});
+        const issueLink = new Gtk.LinkButton({
+            label: '在 GitHub 提交反馈',
+            uri: 'https://github.com/HestiaLab/floe/issues/new',
+            valign: Gtk.Align.CENTER,
+        });
+        feedback.add_suffix(issueLink);
+        feedback.set_activatable_widget(issueLink);
+        details.add(feedback);
         about.add(details);
         addPage(about, 'about');
 

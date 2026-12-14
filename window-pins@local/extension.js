@@ -35,8 +35,9 @@ export default class FloeExtension extends Extension {
         const icon = Gio.FileIcon.new(this.dir.get_child('window-pins-symbolic.svg'));
         this._pins = new PinManager(this._settings, policy, icon);
         this._picker = new Picker(this._pins, this._settings, icon);
-        this._indicator = new Indicator(this._pins, this._picker, this._settings, icon,
-            () => this._openSettings(), () => this._requestQuit());
+        this._indicator = new Indicator(this._pins, this._settings, icon,
+            () => this._openWindow('PinnedWindows'), () => this._openWindow(),
+            () => this._requestQuit());
         this._pins.enable();
 
         Main.panel.addToStatusArea('window-pins', this._indicator, 0, 'right');
@@ -66,13 +67,23 @@ export default class FloeExtension extends Extension {
         this._settings = null;
     }
 
-    _openSettings() {
+    _openWindow(action = null) {
         // 桌面启动器会传递窗口激活信息，并让 Dock 识别应用。
         const app = GioUnix.DesktopAppInfo.new(`${APP_ID}.desktop`);
-        if (app?.launch([], global.create_app_launch_context(0, -1)))
-            return;
-        Gio.Subprocess.new(['gjs', '-m', this.dir.get_child('settings-app.js').get_path()],
-            Gio.SubprocessFlags.NONE);
+        if (app) {
+            const context = global.create_app_launch_context(0, -1);
+            if (action && app.list_actions().includes(action)) {
+                app.launch_action(action, context);
+                return;
+            }
+            if (!action && app.launch([], context))
+                return;
+        }
+
+        const argv = ['gjs', '-m', this.dir.get_child('settings-app.js').get_path()];
+        if (action)
+            argv.push('--windows');
+        Gio.Subprocess.new(argv, Gio.SubprocessFlags.NONE);
     }
 
     _requestQuit() {
@@ -96,7 +107,7 @@ export default class FloeExtension extends Extension {
     _exportDBus() {
         const nodeInfo = Gio.DBusNodeInfo.new_for_xml(DBUS_XML);
         const api = new DBusApi(this._pins, this._picker,
-            () => this._openSettings(), () => this._requestQuit());
+            () => this._openWindow(), () => this._requestQuit());
 
         this._dbusObject = Gio.DBusExportedObject.wrapJSObject(nodeInfo.interfaces[0], api);
         this._dbusObject.export(Gio.DBus.session, DBUS_PATH);

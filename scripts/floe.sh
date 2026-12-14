@@ -12,4 +12,4 @@ if ! gnome-extensions enable "$uuid"; then
 fi
 
 bindir=$(dirname "$(readlink -f "$0")")
-exec gjs -m "$bindir/../share/gnome-shell/extensions/$uuid/settings-app.js"
+exec gjs -m "$bindir/../share/gnome-shell/extensions/$uuid/settings-app.js" "$@"

@@ -10,3 +10,9 @@ Terminal=false
 Categories=Utility;
 Keywords=window;pin;always on top;
 Keywords[zh_CN]=窗口;置顶;快捷键;
+Actions=PinnedWindows;
+
+[Desktop Action PinnedWindows]
+Name=Pinned Windows
+Name[zh_CN]=置顶窗口
+Exec=/usr/bin/floe --windows
