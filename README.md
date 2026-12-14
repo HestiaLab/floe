@@ -1,5 +1,7 @@
 # Floe
 
+[English](README.en.md)
+
 把窗口固定在其他窗口上方。支持 **GNOME Shell 50 / Wayland**，可操作原生 Wayland 和 XWayland 窗口。
 
 ## 安装与卸载
